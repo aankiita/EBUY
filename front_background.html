@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Buy - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to E-Buy</h1>
+        <button id="login-btn" onclick="toggleLoginModal()">Login</button>
+        <button id="logout-btn" onclick="logout()" style="display: none;">Logout</button>
+    </header>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleLoginModal()">&times;</span>
+            <h2>Login</h2>
+            <input type="text" id="username" placeholder="Enter Username">
+            <input type="password" id="password" placeholder="Enter Password">
+            <button onclick="login()">Login</button>
+        </div>
+    </div>
+
+    <header>
+        <h1>E-Buy</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#cart" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="#" onclick="filterProducts('all')">All Products</a></li>
+                <li><a href="#" onclick="filterProducts('Electronics')">Electronics</a></li>
+                <li><a href="#" onclick="filterProducts('Clothing')">Clothing</a></li>
+                <li><a href="#" onclick="filterProducts('Accessories')">Accessories</a></li>
+                <li><a href="#" onclick="filterProducts('Home')">Home & Kitchen</a></li>
+                <li><a href="#" onclick="filterProducts('BodyCare')">BodyCare</a></li>
+            </ul>
+        </aside>
+
+        <main>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search for products..." onkeyup="searchProducts()">
+                <button onclick="searchProducts()">Search</button>
+            </div>
+            <section class="products" id="product-list">
+            </section>
+        </main>
+    </div>
+
+    <section class="cart" id="cart-section">
+        <h2>Shopping Cart</h2>
+        <ul id="cart-list"></ul>
+        <p>Total: ₹<span id="cart-total">0</span></p>
+        <button onclick="checkout()">Checkout</button>
+    </section>
+
+    <div id="overlay" class="overlay" onclick="closeOverlay()">
+        <div class="overlay-content">
+            <span class="close-btn" onclick="closeOverlay()">&times;</span>
+            <img id="overlay-img" src="" alt="Product Image">
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 E-Buy. All rights reserved.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
